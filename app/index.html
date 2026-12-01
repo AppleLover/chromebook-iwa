@@ -1,1 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit Browser</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/browser.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Browser tabs">
+      <div id="tabs"></div>
+      <button id="new-tab" aria-label="New tab" title="New tab">＋</button>
+    </nav>
 
+    <form id="toolbar">
+      <button type="button" id="back" aria-label="Back" title="Back">←</button>
+      <button type="button" id="forward" aria-label="Forward" title="Forward">→</button>
+      <button type="button" id="reload" aria-label="Reload" title="Reload">↻</button>
+
+      <input
+        id="address"
+        type="text"
+        aria-label="Website address"
+        placeholder="Enter a website address"
+        autocomplete="off"
+        spellcheck="false"
+      >
+
+      <button type="submit">Go</button>
+      <button type="button" id="fullscreen">Fullscreen</button>
+    </form>
+  </header>
+
+  <main id="pages">
+    <section id="welcome">
+      <h1>New tab</h1>
+      <p>Enter a website address above.</p>
+    </section>
+  </main>
+
+  <output id="status" aria-live="polite"></output>
+  <button id="exit-fullscreen" hidden>Exit fullscreen</button>
+</body>
+</html>
