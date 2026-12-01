@@ -117,14 +117,6 @@ frame.addEventListener("permissionrequest", (event) => {
   }
 });
 
-    const site = event.url ? new URL(event.url).origin : "This tab";
-    if (window.confirm(`${site} requests ${permission}. Allow it?`)) {
-      event.request.allow();
-    } else {
-      event.request.deny();
-    }
-  });
-
   frame.addEventListener("newwindow", (event) => {
     if (!/^https?:\/\//i.test(event.targetUrl)) return;
 
