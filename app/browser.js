@@ -88,14 +88,34 @@ function createTab() {
     showStatus(tab, `Page load failed: ${event.reason || "unknown error"}`);
   });
 
-  frame.addEventListener("permissionrequest", (event) => {
-    const permission = String(event.permission).toLowerCase();
-    const interactive = ["pointerlock", "fullscreen"].includes(permission);
+frame.addEventListener("permissionrequest", (event) => {
+  const details = event.permissionRequest ?? event;
+  const request = details.request;
+  if (!request) return;
 
-    if (!interactive || tab !== activeTab) {
-      event.request.deny();
-      return;
-    }
+  const permission = String(details.permission).toLowerCase();
+  const action = {
+    pointerlock: "capture your mouse",
+    fullscreen: "enter fullscreen"
+  }[permission];
+
+  const source = request.origin || request.url || event.url;
+  let origin;
+  try {
+    origin = new URL(source).origin;
+  } catch {
+    // Chrome may omit the requesting origin.
+  }
+
+  if (tab === activeTab && action && origin &&
+      window.confirm(`Allow ${origin} to ${action}?`)) {
+    request.allow();
+  } else if (typeof request.deny === "function") {
+    request.deny();
+  } else {
+    request.cancel();
+  }
+});
 
     const site = event.url ? new URL(event.url).origin : "This tab";
     if (window.confirm(`${site} requests ${permission}. Allow it?`)) {
