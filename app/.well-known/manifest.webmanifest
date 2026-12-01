@@ -1,1 +1,25 @@
-
+{
+  "id": "/",
+  "name": "Orbit Browser",
+  "short_name": "Orbit",
+  "version": "1.0.0",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10151c",
+  "theme_color": "#19212c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "permissions_policy": {
+    "controlled-frame": ["self"],
+    "fullscreen": ["*"],
+    "gamepad": ["*"],
+    "autoplay": ["*"]
+  }
+}
