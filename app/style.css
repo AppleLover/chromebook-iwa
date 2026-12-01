@@ -1,1 +1,134 @@
+* {
+  box-sizing: border-box;
+}
 
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #10151c;
+  color: #e6edf5;
+  font: 15px system-ui, sans-serif;
+}
+
+header {
+  padding: 8px;
+  background: #19212c;
+}
+
+nav, #tabs, #toolbar, .tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#tabs {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+#toolbar {
+  margin-top: 7px;
+}
+
+button, input {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: #293645;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3b5065;
+}
+
+:focus-visible {
+  outline: 2px solid #8ed6ff;
+  outline-offset: -2px;
+}
+
+#address {
+  flex: 1;
+  min-width: 40px;
+  background: #0e141b;
+}
+
+.tab {
+  border-radius: 7px;
+  flex: none;
+}
+
+.tab.active {
+  background: #36526b;
+}
+
+.tab button {
+  background: transparent;
+}
+
+.tab button:first-child {
+  max-width: 170px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#pages {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+controlledframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#welcome {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+#welcome h1 {
+  margin: 0;
+  font-weight: 500;
+}
+
+#welcome p {
+  color: #acbac9;
+}
+
+#status:not(:empty) {
+  padding: 7px 12px;
+}
+
+html:fullscreen header {
+  display: none;
+}
+
+#exit-fullscreen {
+  position: fixed;
+  top: 4px;
+  right: 8px;
+  opacity: 0.2;
+}
+
+#exit-fullscreen:hover,
+#exit-fullscreen:focus-visible {
+  opacity: 1;
+}
